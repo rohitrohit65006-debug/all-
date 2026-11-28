@@ -21,6 +21,7 @@ interface Particle {
 export default function App() {
   const cardRef = useRef<HTMLDivElement>(null);
   const [particles, setParticles] = useState<Particle[]>([]);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     // Generate floating particles
@@ -36,9 +37,13 @@ export default function App() {
     }
     setParticles(generated);
 
-    // 3D Tilt Effect on mousemove for desktop
+    const canTilt = () =>
+      window.innerWidth > 960 &&
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    // 3D Tilt Effect on mousemove for desktop pointers only
     const handleMouseMove = (e: MouseEvent) => {
-      if (window.innerWidth > 768 && cardRef.current) {
+      if (canTilt() && cardRef.current) {
         const xAxis = (window.innerWidth / 2 - e.pageX) / 40;
         const yAxis = (window.innerHeight / 2 - e.pageY) / 40;
         cardRef.current.style.transform = `perspective(1000px) translateY(0) scale(1) rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
@@ -46,7 +51,7 @@ export default function App() {
     };
 
     const handleMouseLeave = () => {
-      if (window.innerWidth > 768 && cardRef.current) {
+      if (canTilt() && cardRef.current) {
         cardRef.current.style.transition = 'transform 0.5s ease';
         cardRef.current.style.transform =
           'perspective(1000px) translateY(0) scale(1) rotateY(0deg) rotateX(0deg)';
@@ -59,8 +64,16 @@ export default function App() {
     };
 
     const handleMouseEnter = () => {
-      if (window.innerWidth > 768 && cardRef.current) {
+      if (canTilt() && cardRef.current) {
         cardRef.current.style.transition = '';
+      }
+    };
+
+    const handleResize = () => {
+      if (window.innerWidth > 960) {
+        setMobileMenuOpen(false);
+      } else if (cardRef.current) {
+        cardRef.current.style.transform = '';
       }
     };
 
@@ -75,12 +88,17 @@ export default function App() {
       }
     };
 
+    window.addEventListener('mousemove', handleMouseMove);
+    document.body.addEventListener('mouseleave', handleMouseLeave);
+    document.body.addEventListener('mouseenter', handleMouseEnter);
+    window.addEventListener('resize', handleResize);
     window.addEventListener('popstate', handleRouteChange);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
       document.body.removeEventListener('mouseleave', handleMouseLeave);
       document.body.removeEventListener('mouseenter', handleMouseEnter);
+      window.removeEventListener('resize', handleResize);
       window.removeEventListener('popstate', handleRouteChange);
     };
   }, []);
@@ -123,6 +141,9 @@ export default function App() {
           <img
             src="/assets/aistudio/crix_1a97ab88.jpeg"
             alt="CRICXBET99 Logo"
+            width={35}
+            height={35}
+            decoding="async"
             onError={(e) => {
               (e.currentTarget as HTMLImageElement).src =
                 'https://ui-avatars.com/api/?name=CRICXBET99&background=25D366&color=fff&size=200';
@@ -150,6 +171,42 @@ export default function App() {
             <i className="fa-solid fa-download"></i> Download
           </a>
         </nav>
+        <button
+          type="button"
+          className="mobile-menu-toggle"
+          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileMenuOpen}
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+        >
+          <i className={mobileMenuOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars'}></i>
+        </button>
+
+        {mobileMenuOpen && (
+          <div className="mobile-nav-drawer">
+            <a href="#" onClick={() => setMobileMenuOpen(false)}>
+              <i className="fa-solid fa-bolt"></i> Features
+            </a>
+            <a href="#" onClick={() => setMobileMenuOpen(false)}>
+              <i className="fa-solid fa-shield-halved"></i> Privacy
+            </a>
+            <a href="#" onClick={() => setMobileMenuOpen(false)}>
+              <i className="fa-solid fa-circle-question"></i> Help Center
+            </a>
+            <a href="#" onClick={() => setMobileMenuOpen(false)}>
+              <i className="fa-solid fa-newspaper"></i> Blog
+            </a>
+            <a href="#" onClick={() => setMobileMenuOpen(false)}>
+              <i className="fa-solid fa-briefcase"></i> For Business
+            </a>
+            <a
+              href="#"
+              className="download-btn mobile-download-btn"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <i className="fa-solid fa-download"></i> Download
+            </a>
+          </div>
+        )}
       </header>
 
       {/* Main Content */}
@@ -161,6 +218,10 @@ export default function App() {
               src="/assets/aistudio/crix_1a97ab88.jpeg"
               alt="CRICXBET99 Logo"
               className="profile-avatar"
+              width={130}
+              height={130}
+              decoding="async"
+              fetchPriority="high"
               onError={(e) => {
                 (e.currentTarget as HTMLImageElement).src =
                   'https://ui-avatars.com/api/?name=CRICXBET99&background=25D366&color=fff&size=200';
@@ -176,7 +237,7 @@ export default function App() {
               aria-label="Verified"
               fill="#0095f6"
               viewBox="0 0 40 40"
-              style={{ width: 32, height: 32, flexShrink: 0 }}
+              className="verified-badge"
             >
               <path
                 fillRule="evenodd"
@@ -332,7 +393,7 @@ export default function App() {
         </div>
         <div className="footer-bottom">
           <div>2026 © CRICXBET99 LLC</div>
-          <div>
+          <div className="footer-bottom-links">
             <a href="#">Terms & Privacy Policy</a>
             <a href="#">Sitemap</a>
           </div>
