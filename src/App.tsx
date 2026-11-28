@@ -121,14 +121,14 @@ export default function App() {
       <header>
         <a href="#" className="logo">
           <img
-            src="/assets/aistudio/WhatsApp_Image_2026-11-17_at_12.35.48_PM_8e4e9196.jpeg"
-            alt="South Anna Logo"
+            src="/assets/aistudio/crix_1a97ab88.jpeg"
+            alt="CRICXBET99 Logo"
             onError={(e) => {
               (e.currentTarget as HTMLImageElement).src =
-                'https://ui-avatars.com/api/?name=South+Anna&background=25D366&color=fff&size=200';
+                'https://ui-avatars.com/api/?name=CRICXBET99&background=25D366&color=fff&size=200';
             }}
           />
-          <span className="logo-text">South Anna</span>
+          <span className="logo-text">CRICXBET99</span>
         </a>
         <nav>
           <a href="#">
@@ -158,19 +158,19 @@ export default function App() {
         <div className="content-card" id="tiltCard" ref={cardRef}>
           <div className="avatar-wrapper">
             <img
-              src="/assets/aistudio/WhatsApp_Image_2026-11-17_at_12.35.48_PM_8e4e9196.jpeg"
-              alt="South Anna Logo"
+              src="/assets/aistudio/crix_1a97ab88.jpeg"
+              alt="CRICXBET99 Logo"
               className="profile-avatar"
               onError={(e) => {
                 (e.currentTarget as HTMLImageElement).src =
-                  'https://ui-avatars.com/api/?name=South+Anna&background=25D366&color=fff&size=200';
+                  'https://ui-avatars.com/api/?name=CRICXBET99&background=25D366&color=fff&size=200';
               }}
             />
             <div className="online-dot"></div>
           </div>
 
           <div className="contact-name-wrapper">
-            <h1 className="contact-name">South Anna</h1>
+            <h1 className="contact-name">CRICXBET99</h1>
             {/* Verified Blue Tick SVG */}
             <svg
               aria-label="Verified"
@@ -331,7 +331,7 @@ export default function App() {
           </div>
         </div>
         <div className="footer-bottom">
-          <div>2026 © South Anna LLC</div>
+          <div>2026 © CRICXBET99 LLC</div>
           <div>
             <a href="#">Terms & Privacy Policy</a>
             <a href="#">Sitemap</a>
