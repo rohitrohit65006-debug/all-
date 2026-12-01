@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import reddyAnnaLogo from './assets/reddy-anna-logo.jpeg';
 
 const WHATSAPP_NUMBER = '917282044597';
 const DEFAULT_WHATSAPP_MESSAGE = 'I want to create ID.';
@@ -139,17 +140,17 @@ export default function App() {
       <header>
         <a href="#" className="logo">
           <img
-            src="/assets/aistudio/reddyb_anna__77723868.jpeg"
-            alt="CRICXBET99 Logo"
+            src={reddyAnnaLogo}
+            alt="REDDY ANNA Logo"
             width={35}
             height={35}
             decoding="async"
             onError={(e) => {
               (e.currentTarget as HTMLImageElement).src =
-                'https://ui-avatars.com/api/?name=CRICXBET99&background=25D366&color=fff&size=200';
+                'https://ui-avatars.com/api/?name=REDDY+ANNA&background=25D366&color=fff&size=200';
             }}
           />
-          <span className="logo-text">REDDYANNA</span>
+          <span className="logo-text">REDDY ANNA</span>
         </a>
         <nav>
           <a href="#">
@@ -215,8 +216,8 @@ export default function App() {
         <div className="content-card" id="tiltCard" ref={cardRef}>
           <div className="avatar-wrapper">
             <img
-              src="/assets/aistudio/reddyb_anna__77723868.jpeg"
-              alt="CRICXBET99 Logo"
+              src={reddyAnnaLogo}
+              alt="REDDY ANNA Logo"
               className="profile-avatar"
               width={130}
               height={130}
@@ -224,14 +225,14 @@ export default function App() {
               fetchPriority="high"
               onError={(e) => {
                 (e.currentTarget as HTMLImageElement).src =
-                  'https://ui-avatars.com/api/?name=CRICXBET99&background=25D366&color=fff&size=200';
+                  'https://ui-avatars.com/api/?name=REDDY+ANNA&background=25D366&color=fff&size=200';
               }}
             />
             <div className="online-dot"></div>
           </div>
 
           <div className="contact-name-wrapper">
-            <h1 className="contact-name">REDDYANNA</h1>
+            <h1 className="contact-name">REDDY ANNA</h1>
             {/* Verified Blue Tick SVG */}
             <svg
               aria-label="Verified"
@@ -335,7 +336,7 @@ export default function App() {
             </ul>
           </div>
           <div className="footer-col">
-            <h4>Use realreddy</h4>
+            <h4>Use REDDY ANNA</h4>
             <ul>
               <li>
                 <a href="#">
@@ -354,7 +355,7 @@ export default function App() {
               </li>
               <li>
                 <a href="#">
-                  <i className="fa-solid fa-globe"></i> realreddy Web
+                  <i className="fa-solid fa-globe"></i> REDDY ANNA Web
                 </a>
               </li>
             </ul>
@@ -392,7 +393,7 @@ export default function App() {
           </div>
         </div>
         <div className="footer-bottom">
-          <div>2026 © CRICXBET99 LLC</div>
+          <div>2026 © REDDY ANNA LLC</div>
           <div className="footer-bottom-links">
             <a href="#">Terms & Privacy Policy</a>
             <a href="#">Sitemap</a>
