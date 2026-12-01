@@ -139,7 +139,7 @@ export default function App() {
       <header>
         <a href="#" className="logo">
           <img
-            src="/assets/aistudio/crix_1a97ab88.jpeg"
+            src="/assets/aistudio/reddyb_anna__77723868.jpeg"
             alt="CRICXBET99 Logo"
             width={35}
             height={35}
@@ -149,7 +149,7 @@ export default function App() {
                 'https://ui-avatars.com/api/?name=CRICXBET99&background=25D366&color=fff&size=200';
             }}
           />
-          <span className="logo-text">CRICXBET99</span>
+          <span className="logo-text">REDDYANNA</span>
         </a>
         <nav>
           <a href="#">
@@ -215,7 +215,7 @@ export default function App() {
         <div className="content-card" id="tiltCard" ref={cardRef}>
           <div className="avatar-wrapper">
             <img
-              src="/assets/aistudio/crix_1a97ab88.jpeg"
+              src="/assets/aistudio/reddyb_anna__77723868.jpeg"
               alt="CRICXBET99 Logo"
               className="profile-avatar"
               width={130}
@@ -231,7 +231,7 @@ export default function App() {
           </div>
 
           <div className="contact-name-wrapper">
-            <h1 className="contact-name">CRICXBET99</h1>
+            <h1 className="contact-name">REDDYANNA</h1>
             {/* Verified Blue Tick SVG */}
             <svg
               aria-label="Verified"
